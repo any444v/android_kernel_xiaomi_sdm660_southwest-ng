@@ -8834,11 +8834,13 @@ static void set_next_buddy(struct sched_entity *se)
 	}
 }
 
+#ifndef CONFIG_SCHED_EEVDF
 static void set_skip_buddy(struct sched_entity *se)
 {
 	for_each_sched_entity(se)
 		cfs_rq_of(se)->skip = se;
 }
+#endif
 
 /*
  * Preempt the current task with a newly woken task if needed:
