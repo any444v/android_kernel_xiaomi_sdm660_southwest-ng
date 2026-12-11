@@ -77,7 +77,9 @@ static void drain_openssl_errors(void)
 		}					\
 	} while(0)
 
+#ifndef OPENSSL_IS_BORINGSSL
 static const char *key_pass;
+#endif
 static BIO *wb;
 static char *cert_dst;
 int kbuild_verbose;
@@ -106,7 +108,9 @@ int main(int argc, char **argv)
 
 	kbuild_verbose = atoi(getenv("KBUILD_VERBOSE")?:"0");
 
-        key_pass = getenv("KBUILD_SIGN_PIN");
+#ifndef OPENSSL_IS_BORINGSSL
+	key_pass = getenv("KBUILD_SIGN_PIN");
+#endif
 
 	if (argc != 3)
 		format();
