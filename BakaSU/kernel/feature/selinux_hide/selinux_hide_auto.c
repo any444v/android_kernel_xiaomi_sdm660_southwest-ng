@@ -725,13 +725,18 @@ static int ksu_selinux_hide_hook(void)
     #endif
 #else
     #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 17, 0) || defined(KSU_COMPAT_USE_SELINUX_STATE)
-        extern void security_dump_masked_av(struct policydb * policydb, struct context * scontext,
-                                            struct context * tcontext, u16 tclass, u32 permissions, const char *reason);
         extern void context_struct_compute_av(struct policydb * policydb, struct context * scontext,
                                             struct context * tcontext, u16 tclass, struct av_decision * avd,
                                             struct extended_perms * xperms);
 
+        // security_dump_masked_av() only exists with CONFIG_AUDIT; without
+        // it there is nothing to dump and the pointer stays NULL.
+        #ifdef CONFIG_AUDIT
+        extern void security_dump_masked_av(struct policydb * policydb, struct context * scontext,
+                                            struct context * tcontext, u16 tclass, u32 permissions, const char *reason);
+
         security_dump_masked_av_fn = &security_dump_masked_av;
+        #endif
         if (!security_dump_masked_av_fn) {
             pr_warn("security_dump_masked_av not found!\n");
         }
