@@ -17,6 +17,14 @@
 #ifndef HTC_HST_H
 #define HTC_HST_H
 
+/*
+ * The built-in qcacld-3.0 driver exports global functions with the same
+ * names; keep ath9k_htc linkable next to it.
+ */
+#define htc_start		ath9k_htc_hst_start
+#define htc_stop		ath9k_htc_hst_stop
+#define htc_connect_service	ath9k_htc_hst_connect_service
+
 struct ath9k_htc_priv;
 struct htc_target;
 struct ath9k_htc_tx_ctl;
