@@ -9,6 +9,8 @@
 #include <linux/usb.h>
 #include <net/mac80211.h>
 
+#include "compat.h"
+
 #define RTL8XXXU_DEBUG_REG_WRITE	0x01
 #define RTL8XXXU_DEBUG_REG_READ		0x02
 #define RTL8XXXU_DEBUG_RFREG_WRITE	0x04
