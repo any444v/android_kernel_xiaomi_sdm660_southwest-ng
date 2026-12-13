@@ -92,3 +92,52 @@ int usb_stor_huawei_e220_init(struct us_data *us)
 	usb_stor_dbg(us, "Huawei mode set result is %d\n", result);
 	return 0;
 }
+
+/*
+ * Realtek Wi-Fi dongles (RTL8188GU, RTL8821CU, ...) first show up as a CD-ROM
+ * with Windows drivers (0bda:1a2b). Eject that disc, as usb_modeswitch's
+ * StandardEject does, so the dongle re-enumerates in Wi-Fi mode. Android has
+ * no usb_modeswitch, so do it here.
+ */
+static int usb_stor_send_cdb(struct us_data *us, u32 tag, const u8 *cdb,
+			     u8 len, bool want_status)
+{
+	struct bulk_cb_wrap *bcb = (struct bulk_cb_wrap *) us->iobuf;
+	struct bulk_cs_wrap *bcs = (struct bulk_cs_wrap *) us->iobuf;
+	unsigned int partial;
+	int res;
+
+	bcb->Signature = cpu_to_le32(US_BULK_CB_SIGN);
+	bcb->Tag = cpu_to_le32(tag);
+	bcb->DataTransferLength = cpu_to_le32(0);
+	bcb->Flags = bcb->Lun = 0;
+	bcb->Length = len;
+	memset(bcb->CDB, 0, sizeof(bcb->CDB));
+	memcpy(bcb->CDB, cdb, len);
+
+	res = usb_stor_bulk_transfer_buf(us, us->send_bulk_pipe, bcb,
+			US_BULK_CB_WRAP_LEN, &partial);
+	if (res || !want_status)
+		return res ? -EIO : 0;
+
+	res = usb_stor_bulk_transfer_buf(us, us->recv_bulk_pipe, bcs,
+			US_BULK_CS_WRAP_LEN, &partial);
+	return res ? -EIO : 0;
+}
+
+int usb_stor_realtek_cd_eject_init(struct us_data *us)
+{
+	/* PREVENT ALLOW MEDIUM REMOVAL: allow */
+	static const u8 allow_removal[6] = { 0x1e, 0, 0, 0, 0, 0 };
+	/* START STOP UNIT: LoEj=1, Start=0 */
+	static const u8 eject[6] = { 0x1b, 0, 0, 0, 0x02, 0 };
+
+	usb_stor_dbg(us, "Ejecting Realtek driver CD to switch to Wi-Fi mode\n");
+	usb_stor_send_cdb(us, 0x12345678, allow_removal, sizeof(allow_removal),
+			  true);
+	/* The dongle may drop off the bus before it sends a status. */
+	usb_stor_send_cdb(us, 0x12345679, eject, sizeof(eject), false);
+
+	/* Do not bind: the device comes back with its Wi-Fi USB ID. */
+	return -ENODEV;
+}

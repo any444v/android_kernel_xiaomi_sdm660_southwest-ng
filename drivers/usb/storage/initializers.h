@@ -37,3 +37,6 @@ int usb_stor_ucr61s2b_init(struct us_data *us);
 
 /* This places the HUAWEI E220 devices in multi-port mode */
 int usb_stor_huawei_e220_init(struct us_data *us);
+
+/* Eject the driver CD of Realtek Wi-Fi dongles to switch them to Wi-Fi mode */
+int usb_stor_realtek_cd_eject_init(struct us_data *us);
