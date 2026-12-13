@@ -359,7 +359,7 @@ CONFIG_CFG80211_REG_CELLULAR_HINTS=y
 CONFIG_CFG80211_INTERNAL_REGDB=y
 CONFIG_RFKILL=y
 # CONFIG_UEVENT_HELPER is not set
-CONFIG_EXTRA_FIRMWARE="rtlwifi/rtl8710bufw_SMIC.bin rtlwifi/rtl8710bufw_UMC.bin rtlwifi/rtl8188eufw.bin rtlwifi/rtl8188fufw.bin rtlwifi/rtl8192fufw.bin"
+CONFIG_EXTRA_FIRMWARE="rtlwifi/rtl8710bufw_SMIC.bin rtlwifi/rtl8710bufw_UMC.bin rtlwifi/rtl8188eufw.bin rtlwifi/rtl8188fufw.bin rtlwifi/rtl8192fufw.bin rtw88/rtw8821c_fw.bin rtw88/rtw8822b_fw.bin rtw88/rtw8822c_fw.bin rtw88/rtw8822c_wow_fw.bin rtw88/rtw8723d_fw.bin rtw88/rtw8821a_fw.bin rtw88/rtw8812a_fw.bin rtw88/rtw8814a_fw.bin"
 CONFIG_EXTRA_FIRMWARE_DIR="firmware"
 CONFIG_FW_LOADER_USER_HELPER=y
 CONFIG_FW_LOADER_USER_HELPER_FALLBACK=y
