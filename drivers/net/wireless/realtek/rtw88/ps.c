@@ -334,7 +334,7 @@ void rtw_recalc_lps(struct rtw_dev *rtwdev, struct ieee80211_vif *new_vif)
 		__rtw_vif_recalc_lps(&data, new_vif);
 	rtw_iterate_vifs(rtwdev, rtw_vif_recalc_lps_iter, &data);
 
-	if (data.count == 1 && data.found_vif->cfg.ps) {
+	if (data.count == 1 && data.found_vif->bss_conf.ps) {
 		rtwdev->ps_enabled = true;
 	} else {
 		rtwdev->ps_enabled = false;

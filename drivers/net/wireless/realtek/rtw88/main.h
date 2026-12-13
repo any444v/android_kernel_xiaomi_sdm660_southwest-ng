@@ -6,6 +6,7 @@
 #define __RTK_MAIN_H_
 
 #include <net/mac80211.h>
+#include "compat.h"
 #include <linux/vmalloc.h>
 #include <linux/firmware.h>
 #include <linux/average.h>

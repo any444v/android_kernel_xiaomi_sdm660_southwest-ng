@@ -2,6 +2,8 @@
 /* Copyright(c) 2018-2021  Realtek Corporation
  */
 
+#include <linux/version.h>
+
 #include "main.h"
 
 /* NL80211_SAR_TYPE_POWER means unit is in 0.25 dBm,
@@ -15,8 +17,11 @@ struct rtw_sar_arg {
 	u8 rs;
 };
 
+s8 rtw_query_sar(struct rtw_dev *rtwdev, const struct rtw_sar_arg *arg);
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
 extern const struct cfg80211_sar_capa rtw_sar_capa;
 
-s8 rtw_query_sar(struct rtw_dev *rtwdev, const struct rtw_sar_arg *arg);
 int rtw_set_sar_specs(struct rtw_dev *rtwdev,
 		      const struct cfg80211_sar_specs *sar);
+#endif

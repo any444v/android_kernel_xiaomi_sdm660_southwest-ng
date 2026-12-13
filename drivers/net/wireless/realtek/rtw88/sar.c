@@ -2,6 +2,8 @@
 /* Copyright(c) 2018-2021  Realtek Corporation
  */
 
+#include <linux/version.h>
+
 #include "sar.h"
 #include "phy.h"
 #include "debug.h"
@@ -22,6 +24,8 @@ s8 rtw_query_sar(struct rtw_dev *rtwdev, const struct rtw_sar_arg *arg)
 	}
 }
 
+/* The cfg80211 SAR API appeared in v5.11. */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
 static int rtw_apply_sar(struct rtw_dev *rtwdev, const struct rtw_sar *new)
 {
 	struct rtw_hal *hal = &rtwdev->hal;
@@ -112,3 +116,4 @@ int rtw_set_sar_specs(struct rtw_dev *rtwdev,
 
 	return rtw_apply_sar(rtwdev, &new);
 }
+#endif

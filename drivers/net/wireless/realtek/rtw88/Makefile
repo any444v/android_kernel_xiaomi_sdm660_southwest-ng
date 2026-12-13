@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
 
+# Upstream code declares variables in for loops (C99 and later).
+ccflags-y += -std=gnu11
+
 obj-$(CONFIG_RTW88_CORE)	+= rtw88_core.o
 rtw88_core-y += main.o \
 	   mac80211.o \
